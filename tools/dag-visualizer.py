@@ -8,14 +8,14 @@ Useful for visualizing workflow dependencies and execution order.
 
 import json
 import sys
-from typing import Dict, List
+from typing import ClassVar
 
 
 class DAGVisualizer:
     """Generates Mermaid diagrams from xBRIEF Plans."""
     
     # Status to color mapping
-    STATUS_COLORS = {
+    STATUS_COLORS: ClassVar[dict[str, str]] = {
         "draft": "#f0f0f0",
         "proposed": "#e1e8f5",
         "approved": "#d0e8ff",
@@ -27,7 +27,7 @@ class DAGVisualizer:
     }
     
     # Status to symbol mapping
-    STATUS_SYMBOLS = {
+    STATUS_SYMBOLS: ClassVar[dict[str, str]] = {
         "draft": "◇",
         "proposed": "◈",
         "approved": "◆",
@@ -38,13 +38,13 @@ class DAGVisualizer:
         "cancelled": "−"
     }
     
-    def __init__(self, plan: Dict):
+    def __init__(self, plan: dict):
         self.plan = plan
         self.items = plan.get("items", [])
         self.edges = plan.get("edges", [])
         self.item_map = self._build_item_map(self.items)
     
-    def _build_item_map(self, items: List[Dict], prefix: str = "") -> Dict[str, Dict]:
+    def _build_item_map(self, items: list[dict], prefix: str = "") -> dict[str, dict]:
         """Build map of item ID to item for lookup."""
         item_map = {}
         for item in items:
@@ -95,7 +95,7 @@ class DAGVisualizer:
         
         # Generate nodes
         node_ids = set()
-        for item_id in self.item_map.keys():
+        for item_id in self.item_map:
             safe_id = self._sanitize_id(item_id)
             label = self._get_node_label(item_id)
             lines.append(f"    {safe_id}[\"{label}\"]")

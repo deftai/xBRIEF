@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, TypeAlias, Union
+from typing import Any, TypeAlias
 
-JSONPrimitive: TypeAlias = Union[None, bool, int, float, str]
-JSONValue: TypeAlias = Union[JSONPrimitive, Dict[str, "JSONValue"], List["JSONValue"]]
-JSONObject: TypeAlias = Dict[str, JSONValue]
+JSONPrimitive: TypeAlias = None | bool | int | float | str
+JSONValue: TypeAlias = JSONPrimitive | dict[str, "JSONValue"] | list["JSONValue"]
+JSONObject: TypeAlias = dict[str, JSONValue]
 
-AnyMapping: TypeAlias = Dict[str, Any]
+AnyMapping: TypeAlias = dict[str, Any]

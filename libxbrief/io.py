@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from libxbrief.errors import ValidationError
 from libxbrief.issues import ValidationReport
-from libxbrief.serialization.json_codec import dump_json_file, dumps_json, load_json_file, parse_json
+from libxbrief.serialization.json_codec import (
+    dump_json_file,
+    dumps_json,
+    load_json_file,
+    parse_json,
+)
 from libxbrief.validation import validate_document
 
 

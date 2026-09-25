@@ -9,16 +9,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from libxbrief import (
     PlanBuilder,
     PlanItem,
+    ValidationError,
     XBriefDocument,
     dumps,
     from_items,
     loads,
     quick_todo,
 )
-
 
 # ---------------------------------------------------------------------------
 # Workflow 1: Build a plan from scratch, validate, persist, reload
@@ -286,12 +288,8 @@ def test_e2e_preserve_format_keeps_original_key_order(tmp_path: Path) -> None:
 def test_e2e_from_json_strict_raises_on_invalid() -> None:
     bad_json = '{"xBRIEFInfo": {"version": "0.8"}, "plan": {"title": "T"}}'
 
-    try:
+    with pytest.raises(ValidationError):
         XBriefDocument.from_json(bad_json, strict=True)
-    except Exception:
-        pass  # Expected — missing status and items
-    else:
-        raise AssertionError("Expected strict mode to raise on missing fields")
 
 
 def test_e2e_from_file_strict_dag_validates_fully(tmp_path: Path) -> None:
@@ -310,9 +308,5 @@ def test_e2e_from_file_strict_dag_validates_fully(tmp_path: Path) -> None:
     path = tmp_path / "cycle.xbrief.json"
     path.write_text(json.dumps(doc), encoding="utf-8")
 
-    try:
+    with pytest.raises(ValidationError):
         XBriefDocument.from_file(path, strict=True, dag=True)
-    except Exception:
-        pass  # Expected — DAG cycle
-    else:
-        raise AssertionError("Expected strict+dag to raise on cycle")

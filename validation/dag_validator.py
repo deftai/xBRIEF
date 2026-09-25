@@ -7,13 +7,11 @@ Validates directed acyclic graph (DAG) constraints for Plan edges:
 - Supports hierarchical IDs with dot notation
 """
 
-from typing import Dict, List, Set, Tuple, Optional
 from enum import Enum
 
 
 class ValidationError(Exception):
     """Raised when DAG validation fails."""
-    pass
 
 
 class EdgeType(str, Enum):
@@ -27,7 +25,7 @@ class EdgeType(str, Enum):
 class DAGValidator:
     """Validates DAG constraints for xBRIEF Plans."""
     
-    def __init__(self, items: List[Dict], edges: List[Dict]):
+    def __init__(self, items: list[dict], edges: list[dict]):
         """
         Initialize validator.
         
@@ -40,7 +38,7 @@ class DAGValidator:
         self.item_ids = self._collect_item_ids(items)
         self.graph = self._build_adjacency_list()
     
-    def _collect_item_ids(self, items: List[Dict], prefix: str = "") -> Set[str]:
+    def _collect_item_ids(self, items: list[dict], prefix: str = "") -> set[str]:
         """
         Recursively collect all item IDs including nested items/subItems.
 
@@ -70,7 +68,7 @@ class DAGValidator:
 
         return ids
     
-    def _build_adjacency_list(self) -> Dict[str, List[str]]:
+    def _build_adjacency_list(self) -> dict[str, list[str]]:
         """
         Build adjacency list representation of the graph.
         
@@ -90,7 +88,7 @@ class DAGValidator:
         
         return graph
     
-    def validate_references(self) -> List[str]:
+    def validate_references(self) -> list[str]:
         """
         Validate that all edge references point to existing items.
         
@@ -119,7 +117,7 @@ class DAGValidator:
         
         return errors
     
-    def detect_cycles(self) -> Optional[List[str]]:
+    def detect_cycles(self) -> list[str] | None:
         """
         Detect cycles using depth-first search.
         
@@ -131,7 +129,7 @@ class DAGValidator:
         color = {node: WHITE for node in self.graph}
         parent = {node: None for node in self.graph}
         
-        def dfs(node: str) -> Optional[List[str]]:
+        def dfs(node: str) -> list[str] | None:
             """
             DFS visit function.
             
@@ -179,7 +177,7 @@ class DAGValidator:
         
         return None
     
-    def validate(self) -> Tuple[bool, List[str]]:
+    def validate(self) -> tuple[bool, list[str]]:
         """
         Perform complete DAG validation.
         
@@ -202,7 +200,7 @@ class DAGValidator:
         return (len(errors) == 0, errors)
 
 
-def validate_plan_dag(plan: Dict) -> Tuple[bool, List[str]]:
+def validate_plan_dag(plan: dict) -> tuple[bool, list[str]]:
     """
     Convenience function to validate a Plan's DAG.
     

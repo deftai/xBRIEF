@@ -13,7 +13,8 @@ This module is called by validation.validate_document when dag=True.
 from __future__ import annotations
 
 from collections import deque
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 from libxbrief.compat import (
     ISSUE_DAG_CYCLE,

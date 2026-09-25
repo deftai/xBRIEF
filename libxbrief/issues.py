@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable, List
 
 
 @dataclass(frozen=True)
@@ -20,8 +20,8 @@ class Issue:
 class ValidationReport:
     """Structured validation output used by strict and lenient modes."""
 
-    errors: List[Issue] = field(default_factory=list)
-    warnings: List[Issue] = field(default_factory=list)
+    errors: list[Issue] = field(default_factory=list)
+    warnings: list[Issue] = field(default_factory=list)
 
     @property
     def is_valid(self) -> bool:

@@ -14,7 +14,6 @@ import pytest
 
 from libxbrief import ValidationError, XBriefDocument, validate
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

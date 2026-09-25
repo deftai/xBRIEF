@@ -12,7 +12,6 @@ from pathlib import Path
 
 from libxbrief import XBriefDocument, load_file, loads, validate
 
-
 # ---------------------------------------------------------------------------
 # minimal-plan.xbrief.json — simplest valid v0.8 document
 # ---------------------------------------------------------------------------

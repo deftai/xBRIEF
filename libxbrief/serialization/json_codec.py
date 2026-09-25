@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from libxbrief.types import JSONObject, JSONValue
 
@@ -13,7 +14,9 @@ def parse_json(text: str) -> JSONObject:
     """Parse JSON text into a Python mapping."""
     data = json.loads(text)
     if not isinstance(data, dict):
-        raise ValueError("xBRIEF JSON document must be an object")
+        raise ValueError(  # noqa: TRY004 - callers rely on ValueError for invalid JSON shape
+            "xBRIEF JSON document must be an object"
+        )
     return data
 
 

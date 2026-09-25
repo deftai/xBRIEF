@@ -9,14 +9,15 @@ Validates complete xBRIEF documents against the current version for:
 """ 
 
 import json
+import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
-import re
 
 try:
     from libxbrief.compat.policy import (
         CURRENT_VERSION as _POLICY_CURRENT_VERSION,
+    )
+    from libxbrief.compat.policy import (
         VALID_STATUSES as _POLICY_VALID_STATUSES,
     )
     _IMPORTED_CURRENT_VERSION = _POLICY_CURRENT_VERSION
@@ -38,7 +39,7 @@ except ImportError:
 
 # Import DAG validator
 sys.path.insert(0, str(Path(__file__).parent))
-from dag_validator import validate_plan_dag  # noqa: E402
+from dag_validator import validate_plan_dag
 
 
 class ConformanceValidator:
@@ -54,12 +55,12 @@ class ConformanceValidator:
     
     URI_PATTERN = re.compile(r'^(#[a-zA-Z0-9_.-]+|file://.*|https://.*)$')
     
-    def __init__(self, doc: Dict):
+    def __init__(self, doc: dict):
         self.doc = doc
         self.errors = []
         self.warnings = []
     
-    def validate(self) -> Tuple[bool, List[str], List[str]]:
+    def validate(self) -> tuple[bool, list[str], list[str]]:
         """
         Validate conformance criteria.
         
@@ -122,7 +123,7 @@ class ConformanceValidator:
         # Check item statuses
         self._check_item_statuses(plan.get("items", []), [])
     
-    def _check_item_statuses(self, items: List[Dict], path: List[str]):
+    def _check_item_statuses(self, items: list[dict], path: list[str]):
         """Recursively check item status values."""
         for i, item in enumerate(items):
             item_path = path + [f"items[{i}]"]
@@ -150,7 +151,7 @@ class ConformanceValidator:
         # Check item IDs
         self._check_item_ids(plan.get("items", []), [])
     
-    def _check_item_ids(self, items: List[Dict], path: List[str]):
+    def _check_item_ids(self, items: list[dict], path: list[str]):
         """Recursively check item ID format."""
         for i, item in enumerate(items):
             item_path = path + [f"items[{i}]"]
@@ -171,7 +172,7 @@ class ConformanceValidator:
         plan = self.doc.get("plan", {})
         self._check_item_uris(plan.get("items", []), [])
     
-    def _check_item_uris(self, items: List[Dict], path: List[str]):
+    def _check_item_uris(self, items: list[dict], path: list[str]):
         """Recursively check planRef URI syntax."""
         for i, item in enumerate(items):
             item_path = path + [f"items[{i}]"]
@@ -192,7 +193,7 @@ class ConformanceValidator:
         plan = self.doc.get("plan", {})
         narratives = plan.get("narratives", {})
         
-        for key in narratives.keys():
+        for key in narratives:
             # Check if key is TitleCase (starts with uppercase, no spaces)
             if not key[0].isupper():
                 self.warnings.append(f"Narrative key '{key}' SHOULD use TitleCase (e.g., '{key.title()}')")
@@ -201,7 +202,7 @@ class ConformanceValidator:
                 self.warnings.append(f"Narrative key '{key}' SHOULD not contain spaces")
 
 
-def validate_document(file_path: str, schema_path: str = None) -> int:
+def validate_document(file_path: str, schema_path: str | None = None) -> int:
     """
     Validate a xBRIEF document.
     
