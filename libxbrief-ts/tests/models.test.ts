@@ -5,6 +5,7 @@ import {
   Plan,
   PlanItem,
   StateSurfaceSchema,
+  StorageDeclarationSchema,
   SystemOfRecordSchema,
   XBriefDocument,
 } from "../src/index.js";
@@ -168,5 +169,8 @@ describe("models", () => {
         classification: "durable",
       }),
     ).toThrow();
+
+    expect(StorageDeclarationSchema.parse(["postgres"])).toEqual(["postgres"]);
+    expect(() => StorageDeclarationSchema.parse([])).toThrow();
   });
 });

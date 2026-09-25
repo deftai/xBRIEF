@@ -156,6 +156,8 @@ The `architecture` field is an OPTIONAL object for design records that apply to 
 
 The `architecture.systemOfRecord` field declares the authoritative owner for stateful behavior introduced or modified by the plan. When present, it MUST contain a non-empty `stateSurfaces` array. Each state surface SHOULD include a human-readable `name`, a `classification`, and enough ownership and storage detail for implementation agents or gates to determine whether the declared system of record is appropriate.
 
+When `approvedStorage` or `forbiddenStorage` is an array, it MUST contain at least one storage name.
+
 Recognized `classification` values are:
 
 | Value | Meaning |

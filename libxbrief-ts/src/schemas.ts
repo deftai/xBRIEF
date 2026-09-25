@@ -197,7 +197,7 @@ export const PlanItemSchema: z.ZodType<PlanItemData> = z.lazy(() =>
 
 export const StorageDeclarationSchema: z.ZodType<StorageDeclaration> = z.union([
   z.string(),
-  z.array(z.string()),
+  z.array(z.string()).min(1),
 ]);
 
 export const StateClassificationSchema = z.enum(STATE_CLASSIFICATIONS);

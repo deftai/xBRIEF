@@ -195,7 +195,7 @@
     "StorageDeclaration": {
       "oneOf": [
         {"type": "string"},
-        {"type": "array", "items": {"type": "string"}}
+        {"type": "array", "minItems": 1, "items": {"type": "string"}}
       ]
     },
     "ReferenceApplication": {
