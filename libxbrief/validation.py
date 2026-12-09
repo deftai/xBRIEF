@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 from libxbrief.compat import (
     HIERARCHICAL_ID_PATTERN,
@@ -13,10 +14,10 @@ from libxbrief.compat import (
     ISSUE_INVALID_ITEM_STATUS,
     ISSUE_INVALID_ITEM_TYPE,
     ISSUE_INVALID_ITEM_TYPE_VALUE,
-    ISSUE_INVALID_PLANREF,
-    ISSUE_INVALID_PLANREFS,
     ISSUE_INVALID_PLAN_FIELD_TYPE,
     ISSUE_INVALID_PLAN_STATUS,
+    ISSUE_INVALID_PLANREF,
+    ISSUE_INVALID_PLANREFS,
     ISSUE_INVALID_ROOT_FIELD_TYPE,
     ISSUE_INVALID_SUBITEMS_TYPE,
     ISSUE_INVALID_VERSION,

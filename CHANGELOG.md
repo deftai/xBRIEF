@@ -10,6 +10,11 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## [Unreleased]
 
+### Added
+- `Plan.architecture` with `systemOfRecord` declarations (state surfaces, closed `classification` set, approved/forbidden storage, reference applications) in the current v0.8 schema and spec (§3.4). Earlier published schemas are unchanged.
+- Python and TypeScript models carry `architecture` as a known plan field; `libxbrief-ts` exports matching Zod schemas.
+- `jsonschema` in the `dev` extra, so the system-of-record tests run real JSON Schema validation (positive and negative cases).
+
 ---
 
 ## [0.8.0] — 2026-06-30

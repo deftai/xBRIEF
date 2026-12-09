@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Iterable
+from collections.abc import Iterable
+from types import TracebackType
+from typing import Any
 
 from libxbrief.compat import VALID_STATUSES
 from libxbrief.models import Plan, PlanItem, XBriefDocument
@@ -128,10 +130,15 @@ class PlanBuilder:
                 f"Invalid status {status!r}; expected one of {sorted(VALID_STATUSES)}"
             )
 
-    def __enter__(self) -> PlanBuilder:
+    def __enter__(self) -> PlanBuilder:  # noqa: PYI034 - support Python 3.10 without a typing extension
         return self
 
-    def __exit__(self, exc_type: Any, exc_value: Any, traceback: Any) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
         return None
 
     def add_narrative(self, key: str, value: Any) -> None:
@@ -198,7 +205,9 @@ class PlanBuilder:
         edge_type = edge.get("type")
 
         if not isinstance(from_id, str) or not isinstance(to_id, str) or not isinstance(edge_type, str):
-            raise ValueError("Edge entries must contain string 'from', 'to', and 'type' values")
+            raise ValueError(  # noqa: TRY004 - preserve the builder's ValueError contract
+                "Edge entries must contain string 'from', 'to', and 'type' values"
+            )
         if from_id not in self._id_registry:
             raise ValueError(f"Edge references unknown source id: {from_id!r}")
         if to_id not in self._id_registry:

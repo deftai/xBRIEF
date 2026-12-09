@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 from libxbrief.errors import ValidationError
 from libxbrief.issues import ValidationReport
-from libxbrief.serialization.json_codec import dump_json_file, dumps_json, load_json_file, parse_json
+from libxbrief.serialization.json_codec import (
+    dump_json_file,
+    dumps_json,
+    load_json_file,
+    parse_json,
+)
 
 _PLAN_ITEM_FIELD_ORDER = [
     "id",
@@ -55,6 +61,7 @@ _PLAN_FIELD_ORDER = [
     "edges",
     "tags",
     "metadata",
+    "architecture",
     "created",
     "updated",
     "author",
@@ -231,6 +238,7 @@ class Plan:
     edges: Any = None
     tags: Any = None
     metadata: Any = None
+    architecture: Any = None
     created: Any = None
     updated: Any = None
     author: Any = None
@@ -262,6 +270,7 @@ class Plan:
             edges=data.get("edges"),
             tags=data.get("tags"),
             metadata=data.get("metadata"),
+            architecture=data.get("architecture"),
             created=data.get("created"),
             updated=data.get("updated"),
             author=data.get("author"),
@@ -447,6 +456,7 @@ def _known_plan_values(plan: Plan, *, preserve_order: bool) -> dict[str, Any]:
         "edges": plan.edges,
         "tags": plan.tags,
         "metadata": plan.metadata,
+        "architecture": plan.architecture,
         "created": plan.created,
         "updated": plan.updated,
         "author": plan.author,

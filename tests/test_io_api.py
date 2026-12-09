@@ -79,7 +79,7 @@ def test_dumps_preserve_mode_keeps_insertion_order() -> None:
 def test_dumps_coerce_to_dict_no_preserve_order_kwarg() -> None:
     """Object whose to_dict() doesn't accept preserve_order falls back gracefully (io.py:69-70)."""
     class NoKwarg:
-        def to_dict(self) -> dict:  # noqa: ANN001
+        def to_dict(self) -> dict:
             return {
                 "xBRIEFInfo": {"version": "0.8"},
                 "plan": {"title": "NK", "status": "running", "items": []},
